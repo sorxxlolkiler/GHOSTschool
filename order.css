@@ -1,0 +1,610 @@
+@import url('https://fonts.googleapis.com/css2?family=Jaro:opsz@6..72&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+    --yellow: #E9E44B;
+    --black: #000;
+    --white: #fff;
+    --error: #A3000B;
+    --spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Montserrat Alternates", sans-serif;
+    background-color: black;
+}
+
+h1 {
+   font-family: "Jaro", sans-serif;
+}
+
+header {
+    background-color: #E9E44B;
+    padding: 1%;
+    margin: 3% 5%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    border-radius: 20px;
+}
+
+ul {
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav {
+    text-decoration: none;
+    color: black;
+    font-weight: 600;
+    background: linear-gradient(black, black) left bottom / 0 2px no-repeat;
+    padding-bottom: 4px;
+    transition: background-size .3s ease;
+}
+
+.nav:hover,
+.nav:focus-visible {
+    background-size: 100% 2px;
+}
+
+.logo {
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* ---------- Заказ ---------- */
+
+.order {
+    background-color: var(--yellow);
+    margin: 3% 5%;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(24px, 4vw, 64px);
+    border-radius: 20px;
+}
+
+.stage {
+    position: relative;
+    min-height: 420px;
+    background: var(--black);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.order-form,
+.done {
+    padding: 20px 20px 20px 0;
+    max-width: 620px;
+    width: 100%;
+}
+
+.order h2 {
+    margin: 0 0 28px;
+    font-size: clamp(28px, 3.6vw, 46px);
+    font-weight: 800;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+/* ---------- Поля ---------- */
+
+.field {
+    margin: 0 0 24px;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.field > label,
+.field > legend {
+    display: block;
+    padding: 0;
+    margin-bottom: 8px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.optional {
+    font-weight: 500;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.field input[type="email"],
+.field input[type="date"],
+.field textarea {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    font: 500 17px/1.4 "Montserrat Alternates", sans-serif;
+    color: var(--black);
+    background: var(--white);
+    border: 2px solid var(--black);
+    border-radius: 12px;
+    transition: box-shadow .2s ease;
+}
+
+.field input[type="email"] {
+    padding-right: 52px;
+}
+
+.field input[type="date"] {
+    max-width: 240px;
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 112px;
+}
+
+.field ::placeholder {
+    color: #6b6b6b;
+    opacity: 1;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--black);
+}
+
+.hint,
+.error {
+    margin: 8px 0 0;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.error {
+    color: var(--error);
+    font-weight: 700;
+}
+
+.error:empty {
+    display: none;
+}
+
+.has-error .hint {
+    display: none;
+}
+
+.field.has-error input,
+.field.has-error textarea {
+    border-color: var(--error);
+}
+
+.shake {
+    animation: shake .4s ease;
+}
+
+/* галочка рисуется, когда почта введена верно */
+.tick {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    width: 26px;
+    height: 26px;
+    margin-top: -13px;
+    pointer-events: none;
+}
+
+.tick path {
+    fill: none;
+    stroke: var(--black);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition: stroke-dashoffset .35s ease, opacity .1s;
+}
+
+.is-valid .tick path {
+    stroke-dashoffset: 0;
+    opacity: 1;
+}
+
+/* ---------- Выбор задачи ---------- */
+
+.tasks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tasks label {
+    position: relative;
+    cursor: pointer;
+}
+
+.tasks input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.tasks span {
+    display: block;
+    padding: 11px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    border: 2px solid var(--black);
+    border-radius: 999px;
+    transition: background-color .2s, color .2s, transform .3s var(--spring);
+}
+
+.tasks label:hover span {
+    background: rgba(0, 0, 0, .1);
+}
+
+.tasks input:checked + span {
+    background: var(--black);
+    color: var(--yellow);
+}
+
+.tasks label:active span {
+    transform: scale(.95);
+}
+
+.tasks input:focus-visible + span {
+    outline: 3px solid var(--black);
+    outline-offset: 3px;
+}
+
+/* ---------- Кнопка: по наведению проходит белая полоса ---------- */
+
+.submit {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding: 18px 28px;
+    font: 700 19px/1.2 "Montserrat Alternates", sans-serif;
+    color: var(--yellow);
+    background: var(--black);
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: color .3s, transform .15s;
+}
+
+.submit::before {
+    content: "";
+    position: absolute;
+    inset: 0 -15%;
+    background: var(--white);
+    transform: translateX(-110%) skewX(-24deg);
+    transition: transform .55s cubic-bezier(.65, 0, .35, 1);
+}
+
+.submit span {
+    position: relative;
+}
+
+.submit:active {
+    transform: scale(.98);
+}
+
+.submit:focus-visible {
+    outline: 3px solid var(--black);
+    outline-offset: 4px;
+}
+
+.submit:disabled {
+    cursor: progress;
+}
+
+@media (hover: hover) {
+    .submit:not(:disabled):hover {
+        color: var(--black);
+    }
+
+    .submit:not(:disabled):hover::before {
+        transform: translateX(0) skewX(-24deg);
+    }
+}
+
+/* ---------- Готово ---------- */
+
+.done {
+    align-self: center;
+}
+
+.done h2:focus {
+    outline: none;
+}
+
+.done p {
+    margin: 0 0 24px;
+    font-size: 20px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.done .test-note {
+    padding: 14px 16px;
+    font-size: 16px;
+    border: 2px dashed var(--black);
+    border-radius: 12px;
+}
+
+.done > * {
+    animation: appear .5s ease both;
+}
+
+.done > :nth-child(2) { animation-delay: .1s; }
+.done > :nth-child(n+3) { animation-delay: .2s; }
+
+/* ---------- Привидение ---------- */
+
+.ghost-body,
+.hands ellipse {
+    fill: var(--white);
+}
+
+.hands ellipse {
+    stroke: var(--black);
+    stroke-width: 3;
+}
+
+.ribbon {
+    fill: var(--yellow);
+}
+
+.eyes {
+    transition: transform .18s ease-out;
+}
+
+.blink,
+.item,
+.mouth,
+.ghost-fly {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.blink {
+    animation: blink 5s infinite;
+}
+
+.mouth {
+    stroke: var(--black);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: opacity .15s, transform .3s var(--spring);
+}
+
+.mouth-calm {
+    fill: none;
+}
+
+.mouth-happy {
+    opacity: 0;
+    transform: scale(.4);
+}
+
+.is-happy .mouth-calm {
+    opacity: 0;
+}
+
+.is-happy .mouth-happy {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.item {
+    fill: var(--yellow);
+    stroke: var(--black);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transform: translateY(30px) scale(.4) rotate(-12deg);
+    transition: opacity .15s, transform .45s var(--spring);
+}
+
+.item path + path,
+.item rect + path {
+    fill: none;
+}
+
+.item .dots {
+    stroke-width: 10;
+}
+
+[data-task="print"] .item-print,
+[data-task="pickup"] .item-pickup,
+[data-task="routine"] .item-routine,
+[data-task="other"] .item-other {
+    opacity: 1;
+    transform: none;
+}
+
+.trail {
+    fill: none;
+    stroke: var(--yellow);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+}
+
+.ghost-fly {
+    animation: rise 1s .15s var(--spring) backwards;
+}
+
+.ghost-float {
+    animation: float 4s ease-in-out infinite;
+}
+
+.is-sending .ghost-float {
+    animation-duration: .5s;
+}
+
+.is-sent .ghost-fly {
+    animation: fly-away 1.3s cubic-bezier(.6, 0, .4, 1) forwards;
+}
+
+.is-sent .trail {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.2s .35s ease-out;
+}
+
+@keyframes rise {
+    from { transform: translateY(380px); }
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes blink {
+    0%, 95%, 100% { transform: scaleY(1); }
+    97.5% { transform: scaleY(.08); }
+}
+
+@keyframes fly-away {
+    0%   { transform: none; opacity: 1; }
+    22%  { transform: translateY(26px) scale(1.08, .9); opacity: 1; }
+    100% { transform: translate(230px, -430px) scale(.45) rotate(24deg); opacity: 0; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes shake {
+    20%, 60% { transform: translateX(-7px); }
+    40%, 80% { transform: translateX(7px); }
+}
+
+/* ---------- Подвал ---------- */
+
+footer {
+    background-color: #E9E44B;
+    padding: 1%;
+    margin: 3% 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    border-radius: 20px;
+}
+
+/* ---------- Маленькие экраны ---------- */
+
+@media (max-width: 760px) {
+    header {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 0 24px;
+        padding: 16px;
+    }
+
+    .logo {
+        order: -1;
+        flex-basis: 100%;
+    }
+
+    .logo h1 {
+        margin: 0;
+    }
+
+    .logoimg {
+        height: 110px;
+    }
+
+    header nav {
+        flex: 1;
+    }
+
+    header ul {
+        margin: 8px 0;
+        padding: 0;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .order {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .stage {
+        min-height: 0;
+        height: 300px;
+    }
+
+    .scene {
+        inset: 10px 0;
+        height: calc(100% - 20px);
+        overflow: visible;
+    }
+
+    .order-form,
+    .done {
+        padding: 12px 8px;
+        max-width: none;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 0;
+        padding: 16px;
+        text-align: center;
+    }
+
+    footer h6 {
+        margin: 0;
+    }
+
+    .logofimg {
+        height: 90px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .is-sent .ghost-fly {
+        opacity: 0;
+    }
+}
